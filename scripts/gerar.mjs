@@ -1319,7 +1319,7 @@ function vitrine(lista) {
   return `<section class="vitrine" aria-labelledby="vitrine-t">
   <div class="envolve vitrine__topo">
     <div>
-      <p class="sobretitulo">A nossa selecção</p>
+      <p class="sobretitulo">A nossa seleção</p>
       <h2 class="h-secao" id="vitrine-t">Viaturas em destaque</h2>
     </div>
     ${setas}
@@ -1599,7 +1599,7 @@ function paginaViaturas() {
     </nav>
     <div class="secao__topo">
       <div>
-        <p class="sobretitulo">Stock actual</p>
+        <p class="sobretitulo">Stock atual</p>
         <h1 class="h-secao">Viaturas disponíveis</h1>
       </div>
     </div>
@@ -2058,7 +2058,7 @@ function paginaServicos() {
     <div class="faixa-cta">
       <div>
         <h2 class="h-secao">Quer ver o que temos?</h2>
-        <p>Stock actualizado. Se não estiver cá, procuramos por si.</p>
+        <p>Stock atualizado. Se não estiver cá, procuramos por si.</p>
       </div>
       <div class="faixa-cta__acoes">
         <a class="btn btn--principal" href="${u('viaturas/')}">Ver as viaturas ${ic.seta}</a>

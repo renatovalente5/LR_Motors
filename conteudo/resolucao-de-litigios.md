@@ -5,11 +5,11 @@ descricao: Entidade de resolução alternativa de litígios de consumo competent
 
 # Resolução alternativa de litígios
 
-_Última actualização: 22 de outubro de 2026_
+_Última atualização: 22 de outubro de 2026_
 
 ## Livro de Reclamações
 
-Está disponível o **Livro de Reclamações em formato electrónico**, nos termos do Decreto-Lei n.º 156/2005:
+Está disponível o **Livro de Reclamações em formato eletrónico**, nos termos do Decreto-Lei n.º 156/2005:
 
 [www.livroreclamacoes.pt](https://www.livroreclamacoes.pt/inicio)
 
@@ -29,4 +29,4 @@ Pode ainda obter informação e apoio junto da **Direção-Geral do Consumidor**
 
 ## Nota sobre a plataforma europeia
 
-A plataforma de Resolução de Litígios em Linha da Comissão Europeia (plataforma ODR) **foi desactivada a 20 de julho de 2025**, ao abrigo do Regulamento (UE) 2024/3228. Por esse motivo este site não a refere como via de reclamação — apesar de o link continuar a aparecer em muitos sites por não terem sido actualizados.
+A plataforma de Resolução de Litígios em Linha da Comissão Europeia (plataforma ODR) **foi desativada a 20 de julho de 2025**, ao abrigo do Regulamento (UE) 2024/3228. Por esse motivo este site não a refere como via de reclamação — apesar de o link continuar a aparecer em muitos sites por não terem sido atualizados.

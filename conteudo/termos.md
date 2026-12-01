@@ -5,7 +5,7 @@ descricao: Condições de utilização do site da LR Motors e informação legal
 
 # Termos e condições
 
-_Última actualização: 4 de agosto de 2026_
+_Última atualização: 4 de agosto de 2026_
 
 ## Identificação
 
@@ -14,7 +14,7 @@ Este sítio é propriedade da **{{empresa.denominacao_social}}**, que usa comerc
 - {{empresa.forma_juridica}}, capital social de {{empresa.capital_social}}
 - {{sede.rotulo}}: {{sede.endereco}}
 - Stand: {{stand.endereco_se_a_sede_e_outra}}
-- Pessoa colectiva e matrícula n.º {{empresa.nif}}
+- Pessoa coletiva e matrícula n.º {{empresa.nif}}
 - {{empresa.conservatoria}}
 - CAE {{empresa.cae}}
 - {{telefones}}
@@ -34,7 +34,7 @@ Todas as viaturas anunciadas são **usadas**, salvo indicação expressa em cont
 
 Os preços indicados são em euros, correspondem ao **preço final a pronto pagamento** e incluem todos os impostos, taxas e encargos aplicáveis. Incluem também o registo (averbamento) da viatura em nome do comprador.
 
-Esforçamo-nos por manter o stock e as características de cada viatura rigorosamente actualizados. Ainda assim, pode acontecer que uma viatura seja vendida antes de o anúncio ser retirado, ou que exista um erro de escrita. **Nenhum anúncio vincula a LR Motors a vender por preço manifestamente errado.** Confirme sempre connosco a disponibilidade e as características antes de se deslocar.
+Esforçamo-nos por manter o stock e as características de cada viatura rigorosamente atualizados. Ainda assim, pode acontecer que uma viatura seja vendida antes de o anúncio ser retirado, ou que exista um erro de escrita. **Nenhum anúncio vincula a LR Motors a vender por preço manifestamente errado.** Confirme sempre connosco a disponibilidade e as características antes de se deslocar.
 
 As fotografias são das viaturas reais que temos em stock. Não usamos imagens de catálogo do fabricante.
 
@@ -44,7 +44,7 @@ Todas as viaturas beneficiam da garantia legal de conformidade. As condições e
 
 ## Reclamações e litígios
 
-Está disponível o **Livro de Reclamações electrónico** em [livroreclamacoes.pt](https://www.livroreclamacoes.pt/inicio).
+Está disponível o **Livro de Reclamações eletrónico** em [livroreclamacoes.pt](https://www.livroreclamacoes.pt/inicio).
 
 Em caso de litígio de consumo, pode recorrer à entidade de resolução alternativa competente. Veja a página [Resolução de litígios](../resolucao-de-litigios/).
 
@@ -52,9 +52,9 @@ Em caso de litígio de consumo, pode recorrer à entidade de resolução alterna
 
 O logótipo, os textos e as fotografias deste site pertencem à LR Motors.
 
-Os **logótipos, marcas e modelos** dos veículos pertencem aos respectivos fabricantes e são usados neste site apenas para identificar as viaturas que temos para venda e permitir filtrá-las por marca, ao abrigo do artigo 254.º do Código da Propriedade Industrial e do artigo 14.º do Regulamento (UE) 2017/1001.
+Os **logótipos, marcas e modelos** dos veículos pertencem aos respetivos fabricantes e são usados neste site apenas para identificar as viaturas que temos para venda e permitir filtrá-las por marca, ao abrigo do artigo 254.º do Código da Propriedade Industrial e do artigo 14.º do Regulamento (UE) 2017/1001.
 
-A LR Motors é um **stand independente de viaturas usadas**: não é concessionário, representante, agente nem oficina autorizada de nenhuma das marcas apresentadas, e não tem qualquer relação comercial ou de distribuição com os respectivos fabricantes.
+A LR Motors é um **stand independente de viaturas usadas**: não é concessionário, representante, agente nem oficina autorizada de nenhuma das marcas apresentadas, e não tem qualquer relação comercial ou de distribuição com os respetivos fabricantes.
 
 ## Lei aplicável
 

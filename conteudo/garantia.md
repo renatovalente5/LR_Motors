@@ -5,7 +5,7 @@ descricao: A garantia legal de conformidade nas viaturas usadas vendidas pela LR
 
 # A nossa garantia
 
-_Última actualização: 22 de outubro de 2026_
+_Última atualização: 22 de outubro de 2026_
 
 ## O que a lei lhe dá
 
@@ -31,14 +31,14 @@ Não tem de provar nada quanto à origem do defeito nos **primeiros 2 anos** —
 - O desgaste normal, compatível com a idade e os quilómetros da viatura — pastilhas e discos de travão, pneus, escovas, óleos e filtros.
 - Danos por acidente, uso indevido, competição, sobrecarga ou falta de manutenção.
 - Intervenções feitas por terceiros sem o nosso conhecimento, quando forem a causa da avaria.
-- Defeitos que lhe tenham sido comunicados por escrito no momento da compra e que estejam reflectidos no preço.
+- Defeitos que lhe tenham sido comunicados por escrito no momento da compra e que estejam refletidos no preço.
 
-## Como accionar
+## Como acionar
 
-Contacte-nos assim que detectar o problema, pelo telefone **{{telefone_1.texto}}** ({{telefone_1.nota}}) ou no stand. Temos **oficina de mecânica própria**, o que na prática significa que a maioria das situações se resolve em casa e sem demoras.
+Contacte-nos assim que detetar o problema, pelo telefone **{{telefone_1.texto}}** ({{telefone_1.nota}}) ou no stand. Temos **oficina de mecânica própria**, o que na prática significa que a maioria das situações se resolve em casa e sem demoras.
 
-Guarde a factura e o contrato: são o que comprova a data de entrega.
+Guarde a fatura e o contrato: são o que comprova a data de entrega.
 
 ## Se não chegarmos a acordo
 
-Pode usar o **Livro de Reclamações electrónico** em [livroreclamacoes.pt](https://www.livroreclamacoes.pt/inicio) ou recorrer à entidade de resolução alternativa de litígios de consumo indicada na página [Resolução de litígios](../resolucao-de-litigios/).
+Pode usar o **Livro de Reclamações eletrónico** em [livroreclamacoes.pt](https://www.livroreclamacoes.pt/inicio) ou recorrer à entidade de resolução alternativa de litígios de consumo indicada na página [Resolução de litígios](../resolucao-de-litigios/).

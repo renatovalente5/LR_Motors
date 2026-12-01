@@ -400,7 +400,7 @@ try {
     certo(termos.includes('<li>Sede: Rua Dom Egas Pais 837, 4730-531 São Miguel Carreiras, Braga</li>') && termos.includes('<li>Stand: Rua 1, Lugar de Febros 52, 4730-251 Prado, Braga</li>') && !termos.includes('Sede e stand'),
       '   com a sede social preenchida, «Sede» e «Stand» em linhas separadas (sem ela: «Sede e stand», como hoje)');
     certo(termos.includes('<li>Email: geral@lrmotorsautomoveis.pt</li>'), '   e o email, quando há (DL 7/2004: o endereço electrónico é parte da identificação)');
-    certo(g.ler('privacidade/index.html').includes('Sociedade Unipessoal por Quotas com sede na Rua Dom Egas Pais 837, 4730-531 São Miguel Carreiras, pessoa colectiva n.º 517541904'),
+    certo(g.ler('privacidade/index.html').includes('Sociedade Unipessoal por Quotas com sede na Rua Dom Egas Pais 837, 4730-531 São Miguel Carreiras, pessoa coletiva n.º 517541904'),
       'a Política de privacidade: o responsável com a sede social e a forma jurídica dos dados');
     const contactos = g.ler('contactos/index.html');
     certo(contactos.includes('<a href="mailto:geral@lrmotorsautomoveis.pt">geral@lrmotorsautomoveis.pt</a>') && /<h3>Contactos<\/h3>[\s\S]*?mailto:geral@lrmotorsautomoveis\.pt[\s\S]*?<\/ul>/.test(g.ler('index.html'))
@@ -518,7 +518,7 @@ try {
     g2.apagar();
     const d3 = clonar(DEF); delete d3.empresa.cae;
     const g3 = gerar({ definicoes: d3 });
-    certo(g3.status === 0 && !/<li>CAE/.test(g3.ler('termos/index.html')) && g3.ler('termos/index.html').includes('<li>Pessoa colectiva e matrícula n.º 517541904</li><li>Conservatória do Registo Comercial de Braga</li><li>Telefones:'), 'sem CAE, a linha do CAE sai inteira (não fica «CAE » sozinho)');
+    certo(g3.status === 0 && !/<li>CAE/.test(g3.ler('termos/index.html')) && g3.ler('termos/index.html').includes('<li>Pessoa coletiva e matrícula n.º 517541904</li><li>Conservatória do Registo Comercial de Braga</li><li>Telefones:'), 'sem CAE, a linha do CAE sai inteira (não fica «CAE » sozinho)');
     g3.apagar();
     const resto = ['privacidade.md', 'termos.md', 'garantia.md', 'resolucao-de-litigios.md'].map((f) => readFileSync(join(RAIZ, 'conteudo', f), 'utf8'));
     certo(resto.every((t) => !/961|916|517541904|Febros|20\.000/.test(t)), 'nos conteudo/*.md já não há telefone, NIF, morada nem capital escritos à mão');
