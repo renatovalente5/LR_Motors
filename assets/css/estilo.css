@@ -1539,8 +1539,6 @@ body.cc-visivel .subir { opacity: 0; visibility: hidden; transform: translateY(1
    propósito — um consentimento em que recusar custa mais do que aceitar não é
    livre (auditoria legal de out 2026). */
 
-}
-
 /* O .horario nasceu para fundo claro; no rodapé escuro os dias ficavam a
    cinzento-escuro sobre azul-escuro, praticamente ilegíveis. */
 .rodape .horario span:first-child { color: #A8BBD2; }
