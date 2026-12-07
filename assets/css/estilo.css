@@ -8,6 +8,11 @@
 
 /* ------------------------------------------------------------- variáveis */
 :root {
+  /* «light dark» (aqui e na meta do gerar.mjs), sem nenhum estilo escuro: o navegador das apps da Meta no Android,
+     com o telemóvel em modo escuro, escurece sozinho as páginas que não o dizem («only light» não chega). Como as
+     cores do site são todas explícitas, ele fica claro; o que o browser desenharia em escuro é desenhado aqui. */
+  color-scheme: light dark;
+
   /* marca */
   --azul: #004AAD;
   --azul-fundo: #003C8C;      /* hover: mais escuro, mantém o contraste AA */
@@ -490,6 +495,12 @@ main > .hero:first-child { margin-top: calc(-1 * var(--h-topo)); padding-top: va
 }
 .campo select:focus, .campo input:focus, .campo textarea:focus { border-color: var(--azul); outline: none; box-shadow: 0 0 0 3px var(--azul-tenue); }
 .campo textarea { min-height: 130px; resize: vertical; }
+/* A CRUZ DA PROCURA desenhada aqui, na cor das setas das listas: a do browser ficava clara, quase invisível no campo
+   branco, a quem tem o telemóvel em modo escuro. */
+.campo input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-inline-start: .4rem; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236A7A90' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
 
 /* ========================================================== VIATURAS ==== */
 .grelha {

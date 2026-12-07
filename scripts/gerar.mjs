@@ -962,6 +962,7 @@ function pagina({ pag = '', titulo: t, descricao, corpo, jsonld = [], og, classe
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(descricao)}">
 <link rel="canonical" href="${esc(url)}">
@@ -2231,6 +2232,7 @@ function main() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <title>Fotografias — painel da LR Motors</title>
 <meta http-equiv="refresh" content="0; url=${esc(PAINEL)}">
@@ -2324,6 +2326,7 @@ function main() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>${esc(tituloLongo(v))} — vendido | LR Motors</title>
 <meta name="description" content="${esc(legenda)}">
 <meta http-equiv="refresh" content="0; url=${esc(comAncora)}">
