@@ -12,7 +12,7 @@
   "iva_dedutivel": false,
   "publicado": true,
   "estado": "reservado",
-  "destaque": true,
+  "destaque": false,
   "ordem": 140,
   "fotos": [
     "assets/veiculos/audi-q2-1-0-tfsi-ultra-s-tronic-sport/01.webp",
