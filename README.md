@@ -1,7 +1,7 @@
 # LR Motors — o site
 
 Stand online da **Luís & Ricardo Motors, Lda** (LR Motors), Vila Verde, Braga.
-Site estático em GitHub Pages, sem custos de alojamento. O stand gere o stock
+Site estático num Worker da Cloudflare só de ficheiros, sem custos de alojamento. O stand gere o stock
 sozinho, num painel próprio.
 
 **Site:** https://lrmotorsautomoveis.pt
@@ -60,7 +60,7 @@ publicar, ou o que a lei pede ao anúncio — está explicado ali mesmo.
 
 | | |
 |---|---|
-| Alojamento | GitHub Pages, publicado por GitHub Actions (`.github/workflows/publicar.yml`) |
+| Alojamento | Worker da Cloudflare só de ficheiros, `lr-motors-site`, na rota `lrmotorsautomoveis.pt/*`, publicado por GitHub Actions (`.github/workflows/publicar.yml`), desde 14 dez 2026; antes o GitHub Pages |
 | Domínio | `lrmotorsautomoveis.pt` (o ficheiro `CNAME`, copiado para o `_site`); o site serve na raiz |
 | Conteúdo | `data/viaturas/<slug>.json` (um ficheiro por viatura; as vendidas em `data/viaturas/vendidas/`) e `data/definicoes.json` |
 | Fotos | `assets/veiculos/` é a **biblioteca** — o que o painel carrega, um ficheiro por fotografia. Para o site só saem jpg, jpeg, png e webp |

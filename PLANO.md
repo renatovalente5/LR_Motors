@@ -1,7 +1,8 @@
 # LR Motors — plano de construção
 
 Stand online para a **Luís & Ricardo Motors, Lda** (LR Motors), Vila Verde, Braga.
-Alojado em GitHub Pages, orçamento zero, cliente autónomo a gerir o stock.
+Alojado num Worker da Cloudflare só de ficheiros (até 14 dez 2026, GitHub Pages), orçamento zero, cliente
+autónomo a gerir o stock.
 
 > **Out 2026:** o backoffice deixou de ser o Pages CMS. É um painel próprio,
 > https://backoffice.lrmotorsautomoveis.pt (ver o README); o `.pages.yml` e a

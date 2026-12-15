@@ -2486,12 +2486,13 @@ function fornecedorDeEmail(email) {
   return { email: 'outro', emailNome: `Fornecedor da caixa de correio de @${dominio}` };
 }
 /* A configuração do site para a privacidade (destinatariosHtml, da biblioteca):
-   os terceiros que recebem MESMO dados — o GitHub (alojamento), o Google (o
+   os terceiros que recebem MESMO dados — a Cloudflare (alojamento e DNS), o Google (o
    mapa, só depois do clique), a Meta (o WhatsApp, e as páginas de Instagram e
    Facebook em co-responsabilidade) e a caixa de email, quando existir. Nada de
    analytics, pagamentos nem envio de emails: o site não os tem. */
 const PRIVACIDADE = {
-  alojamento: 'github-pages',
+  alojamento: 'cloudflare',
+  dns: 'cloudflare',
   mapas: 'google',
   whatsapp: WHATSAPP !== '',
   instagram: REDES.instagram !== '',

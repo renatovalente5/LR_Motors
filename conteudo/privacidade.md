@@ -5,7 +5,7 @@ descricao: Como a LR Motors trata os dados pessoais de quem visita o site e nos 
 
 # Política de privacidade
 
-_Última atualização: 22 de outubro de 2026_
+_Última atualização: 15 de dezembro de 2026_
 
 ## Quem trata os seus dados
 
@@ -58,6 +58,6 @@ A única exceção é o **mapa**, que aparece na página inicial e na página de
 
 ## Alojamento
 
-O site está alojado no GitHub Pages (GitHub, Inc.). O alojamento implica o processamento técnico do endereço IP nos registos do servidor, necessário para entregar as páginas e para segurança — é o mínimo indispensável ao funcionamento de qualquer site. Não temos acesso a esses registos nem os usamos para analisar visitas.
+O site está alojado na Cloudflare (Cloudflare, Inc.). O alojamento implica o processamento técnico do endereço IP nos registos do servidor, necessário para entregar as páginas e para segurança — é o mínimo indispensável ao funcionamento de qualquer site. Não temos acesso a esses registos nem os usamos para analisar visitas.
 
-O GitHub é uma empresa com sede nos Estados Unidos, pelo que este processamento envolve uma transferência de dados para fora do Espaço Económico Europeu. A transferência está coberta pelas cláusulas contratuais-tipo da Comissão Europeia e pela adesão do GitHub ao **Data Privacy Framework** UE-EUA. Pode consultar a declaração de privacidade do GitHub em [docs.github.com/privacy](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+A Cloudflare é uma empresa com sede nos Estados Unidos, pelo que este processamento envolve uma transferência de dados para fora do Espaço Económico Europeu. A transferência está coberta pelas cláusulas contratuais-tipo da Comissão Europeia e pela adesão da Cloudflare ao **Data Privacy Framework** UE-EUA. Pode consultar a política de privacidade da Cloudflare em [cloudflare.com/privacypolicy](https://www.cloudflare.com/privacypolicy/).

@@ -37,8 +37,9 @@
  *     num repositório de ensaio com uma origem própria — o commit de volta leva
  *     as vendidas e as fotografias preparadas e NUNCA a cópia neutralizada;
  *   · o publicar.yml: permissões por job, o checkout sem o token gravado, as
- *     actions fixadas pelo commit, o Pillow numa versão, e o token do push
- *     só no «Guardar…» e só para o github.com. */
+ *     actions fixadas pelo commit, o Pillow numa versão, o token do push
+ *     só no «Guardar…» e só para o github.com, e o da Cloudflare só no passo
+ *     que publica (o Worker lr-motors-site). */
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, readdirSync, existsSync, statSync, copyFileSync, symlinkSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -1021,12 +1022,17 @@ try {
   certo(!passoDoYaml('Abrir, comentar ou fechar a issue «Publicação parada»').includes('${{'), 'nenhum ${{ }} dentro do run: do avisar (os valores entram por env:)');
   certo(/name: Abrir, comentar ou fechar a issue «Publicação parada»\n\s+continue-on-error: true/.test(YAML), 'o passo do gh tem continue-on-error (um aviso que não sai não é uma publicação falhada)');
   certo(/workflow_dispatch:\n\s+inputs:\n\s+payload:/.test(YAML) && /ensaiar_aviso:\n\s+description: .+\n\s+type: boolean\n\s+default: false/.test(YAML), 'o botão do Pages CMS (o input payload) continua, e há o ensaiar_aviso');
-  certo(/concurrency:\n\s+group: pages\n\s+cancel-in-progress: true/.test(YAML) && /uses: actions\/deploy-pages@[0-9a-f]{40} # v4\./.test(publicar) && /uses: actions\/upload-pages-artifact@[0-9a-f]{40} # v3\./.test(construir), 'a publicação continua no GitHub Pages, uma de cada vez');
+  certo(/concurrency:\n\s+group: publicar\n\s+cancel-in-progress: true/.test(YAML) && !/deploy-pages|upload-pages-artifact|github-pages/.test(YAML)
+    && /uses: actions\/upload-artifact@[0-9a-f]{40} # v4\.[0-9.]+\n\s+with:\n\s+name: site\n/.test(construir) && pos('Preparar para a Cloudflare') > pos('Gerar o site') && pos('Embrulhar o site') === pos('Preparar para a Cloudflare') + 1
+    && /uses: cloudflare\/wrangler-action@[0-9a-f]{40} # v3\.[0-9.]+\n\s+with:/.test(publicar) && /wranglerVersion: '\d+\.\d+\.\d+'/.test(publicar) && !/actions\/checkout/.test(publicar),
+    'a publicação vai para o Worker da Cloudflare (o construir embrulha a _site, o publicar não faz checkout), uma de cada vez');
+  certo(!/secrets\./.test(YAML.replace(/apiToken: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/, '')) && /apiToken: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/.test(publicar), '   e o token da Cloudflare só aparece no passo que publica');
   certo(JSON.stringify(envDoPasso('Gerar o site')) === '{"BASE":"","SITE":"https://lrmotorsautomoveis.pt"}', 'o «Gerar o site» continua com BASE vazio e o domínio');
   {
     /* O que cada job pode, e de onde vem o que corre (B6 da revisão R3). */
     const permissoesDo = (job) => {
       const linhas = jobDoYaml(job).split('\n');
+      if (linhas.includes('    permissions: {}')) return {};
       const i = linhas.indexOf('    permissions:');
       if (i < 0) return null;
       const out = {};
@@ -1039,12 +1045,12 @@ try {
       return out;
     };
     const perm = { construir: permissoesDo('construir'), publicar: permissoesDo('publicar'), avisar: permissoesDo('avisar') };
-    certo(/^permissions: \{\}$/m.test(YAML) && JSON.stringify(perm) === JSON.stringify({ construir: { contents: 'write' }, publicar: { pages: 'write', 'id-token': 'write' }, avisar: { issues: 'write' } }),
-      'permissões por job, e nada por omissão: o construir só com contents: write (o commit de volta), pages e id-token só no publicar, issues só no avisar', JSON.stringify(perm));
+    certo(/^permissions: \{\}$/m.test(YAML) && JSON.stringify(perm) === JSON.stringify({ construir: { contents: 'write' }, publicar: {}, avisar: { issues: 'write' } }),
+      'permissões por job, e nada por omissão: o construir só com contents: write (o commit de volta), o publicar sem nenhuma (só o token da Cloudflare), issues só no avisar', JSON.stringify(perm));
     certo(/- uses: actions\/checkout@[0-9a-f]{40} # v[\d.]+\n\s+with:\n\s+persist-credentials: false\n/.test(construir), 'o checkout não deixa o token no .git/config (persist-credentials: false): os scripts e o Pillow, que correm depois, não o encontram');
     const usos = [...YAML.matchAll(/^\s*(?:- )?uses: (.*)$/gm)].map((m) => m[1]);
-    const soltas = usos.filter((u) => !/^actions\/[a-z-]+@[0-9a-f]{40} # v\d+\.\d+\.\d+$/.test(u));
-    certo(usos.length === 7 && soltas.length === 0, `as ${usos.length} actions vão fixadas pelo commit (40 hexadecimais), com a etiqueta num comentário`, soltas.join(' | '));
+    const soltas = usos.filter((u) => !/^(?:actions\/[a-z-]+|cloudflare\/wrangler-action)@[0-9a-f]{40} # v\d+\.\d+\.\d+$/.test(u));
+    certo(usos.length === 9 && soltas.length === 0, `as ${usos.length} actions vão fixadas pelo commit (40 hexadecimais), com a etiqueta num comentário`, soltas.join(' | '));
     certo(/^pip install --quiet --only-binary=:all: Pillow==\d+\.\d+\.\d+$/.test(passoOuNada('Instalar o Pillow').trim()), 'o Pillow numa versão fixa, e só em roda compilada (nunca o pacote fonte, que corre código ao instalar)', passoOuNada('Instalar o Pillow'));
     const comToken = YAML.split('\n').filter((l) => /github\.token/.test(l)).map((l) => l.trim());
     certo(JSON.stringify(envDoPasso(guardar)) === JSON.stringify({ TOKEN_DO_PUSH: '${{ github.token }}' }) && JSON.stringify(comToken) === JSON.stringify(['TOKEN_DO_PUSH: ${{ github.token }}', 'GH_TOKEN: ${{ github.token }}']) && !passoOuNada(guardar).includes('${{'),
@@ -1191,7 +1197,8 @@ for i in range(1, len(sys.argv), 2):
       writeFileSync(join(bin, 'python3'), `#!/bin/sh\nexec "${PY}" "$@"\n`, { mode: 0o755 });
       const resumoF = join(rt, 'resumo.md'); writeFileSync(resumoF, '');
       const envCI = { RUNNER_TEMP: rt, PATH: `${bin}:${process.env.PATH}`, GITHUB_ACTIONS: 'true', GITHUB_STEP_SUMMARY: resumoF };
-      const correrNoCI = passos.filter((n) => !/^actions\/|^Instalar o Pillow$/.test(n));
+      // os passos com nome mas sem run: (um uses: com nome, como o «Guardar o site construído») são do GitHub
+      const correrNoCI = passos.filter((n) => !/^actions\/|^Instalar o Pillow$/.test(n) && passoOuNada(n) !== '');
       const saidas = [];
       const SEGREDO = `segredo-do-push-${Date.now()}`;   // o que o GitHub dá ao «Guardar…» por env:
       for (const nome of correrNoCI) {

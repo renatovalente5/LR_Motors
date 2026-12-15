@@ -1,12 +1,19 @@
 # ============================================================================
-# Publica o site da LR Motors no GitHub Pages.
+# Publica o site da LR Motors num Worker da Cloudflare só de ficheiros
+# (lr-motors-site, na rota lrmotorsautomoveis.pt/*) desde 14 dez 2026. Nenhum
+# site fica no GitHub Pages: todos passam para a Cloudflare, onde já está o DNS
+# (o Pages serviu-o até aí). A rota só serve com o registo do domínio em
+# «Proxied».
 #
 # Corre sempre que alguma coisa muda em `main` — incluindo o que o cliente
-# grava no backoffice — e também à mão, pelo botão "Run workflow".
+# grava no backoffice — e também à mão, pelo botão "Run workflow". O painel
+# segue as corridas pelo NOME deste ficheiro: não se muda sem mudar o painel.
 #
-# Nota: em Settings → Pages, a origem tem de estar em "GitHub Actions".
-# Se ficar na opção antiga, o GitHub tenta processar o repositório com Jekyll
-# e publica o código-fonte em vez do site gerado.
+# O «construir» não tem segredos (só o GITHUB_TOKEN do commit de volta):
+# gera e embrulha a _site num artefacto. O «publicar» (só ele tem o token da
+# Cloudflare: o segredo CLOUDFLARE_API_TOKEN e as variáveis
+# CLOUDFLARE_ACCOUNT_ID e CLOUDFLARE_ZONE_ID) não faz checkout: confere o
+# embrulho, escreve a configuração do wrangler e publica.
 #
 # A GUARDA DO CONTEÚDO (.github/guardas.mjs, com as regras de
 # .github/regras.mjs — as mesmas do painel) corre duas vezes: logo ao início,
@@ -54,7 +61,7 @@ permissions: {}
 # Uma publicação de cada vez. Se o cliente gravar três anúncios seguidos, só o
 # último build interessa — os anteriores são cancelados em vez de ficarem em fila.
 concurrency:
-  group: pages
+  group: publicar
   cancel-in-progress: true
 
 jobs:
@@ -218,8 +225,7 @@ jobs:
       # serve na RAIZ. Enquanto isto esteve em `/LR_Motors`, tudo o que o HTML
       # pedia — folha de estilo, JavaScript, fotografias, ligações entre páginas
       # — apontava para `/LR_Motors/...`, que no domínio dá 404: o site esteve
-      # no ar sem estilos e sem navegação. Se um dia o domínio cair, o que muda
-      # aqui é BASE para /LR_Motors e SITE para o endereço github.io.
+      # no ar sem estilos e sem navegação. O Worker também serve na raiz.
       - name: Gerar o site
         run: node scripts/gerar.mjs
         env:
@@ -287,9 +293,19 @@ jobs:
           print('imagens de partilha conferidas')
           PY
 
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+      - name: Preparar para a Cloudflare
+        run: bash scripts/preparar-cloudflare.sh _site
+
+      - name: Embrulhar o site
+        run: tar -czf site.tgz -C _site .
+
+      - name: Guardar o site construído
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          path: _site
+          name: site
+          path: site.tgz
+          if-no-files-found: error
+          retention-days: 7
 
       # Também quando a guarda parou: é o que o job «avisar» põe na issue.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -303,16 +319,65 @@ jobs:
   publicar:
     needs: construir
     runs-on: ubuntu-latest
-    # O que o deploy-pages pede (o README dele), e só a este job.
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    # Nenhuma permissão do GitHub: só o token da Cloudflare, e só no último passo.
+    permissions: {}
     steps:
-      - id: deploy
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Buscar o site construído
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: site
+
+      # Os .md de assets/img/marcas/ (a proveniência e a licença dos logótipos
+      # das marcas) são os únicos que se publicam, como no GitHub Pages.
+      - name: Preparar o site
+        env:
+          ZONA_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          test "$(ls -A)" = "site.tgz" || { echo "o artefacto traz mais do que o site.tgz: $(ls -A | tr '\n' ' ')"; exit 1; }
+          tar -tzf site.tgz > nomes.txt
+          tar -tvzf site.tgz > tipos.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' nomes.txt; then echo "caminhos proibidos no embrulho"; exit 1; fi
+          if grep -Evq '^[-d]' tipos.txt; then echo "ligações ou ficheiros especiais no embrulho"; grep -Ev '^[-d]' tipos.txt; exit 1; fi
+          rm nomes.txt tipos.txt
+          mkdir _site && tar -xzf site.tgz -C _site && rm site.tgz
+          test -f _site/index.html  || { echo "FALTA _site/index.html"; exit 1; }
+          test -f _site/404.html    || { echo "FALTA _site/404.html"; exit 1; }
+          test -f _site/_redirects  || { echo "FALTA _site/_redirects"; exit 1; }
+          test -z "$(find _site -name '*.md' ! -path '_site/assets/img/marcas/*')" || { echo ".md NÃO devia ser publicado"; exit 1; }
+          for x in .git .github .claude scripts data conteudo _fonte legal-comum node_modules wrangler.json wrangler.jsonc wrangler.toml .dev.vars .env; do
+            test ! -e "_site/$x" || { echo "$x NÃO devia ser publicado"; exit 1; }
+          done
+          if [ -n "${ZONA_ID:-}" ]; then
+            [[ "$ZONA_ID" =~ ^[0-9a-f]{32}$ ]] || { echo "CLOUDFLARE_ZONE_ID não parece um id de zona"; exit 1; }
+            ZONA="\"zone_id\": \"$ZONA_ID\""
+          else
+            ZONA='"zone_name": "lrmotorsautomoveis.pt"'
+          fi
+          cat > wrangler.json <<JSON
+          {
+            "name": "lr-motors-site",
+            "compatibility_date": "2026-12-01",
+            "assets": { "directory": "./_site", "html_handling": "none", "not_found_handling": "404-page" },
+            "routes": [ { "pattern": "lrmotorsautomoveis.pt/*", $ZONA } ],
+            "workers_dev": false,
+            "preview_urls": false
+          }
+          JSON
+          cat wrangler.json
+          echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
+
+      - name: Publicar na Cloudflare
+        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.145.0'
+          command: deploy --config wrangler.json
 
   # ---------------------------------------------------------------------------
   # Quem fica a saber. Sem checkout; só pode mexer em issues.
