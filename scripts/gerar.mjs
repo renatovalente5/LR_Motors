@@ -979,7 +979,9 @@ function pagina({ pag = '', titulo: t, descricao, corpo, jsonld = [], og, classe
 <meta property="og:image:alt" content="${esc(og ? t : 'LR Motors — carros, motos e off-road, em Vila Verde')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#004AAD">
-<link rel="icon" href="${u('assets/img/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${u('favicon.ico')}" sizes="16x16 32x32 48x48">
+<link rel="icon" href="${u('assets/img/icone-96.png')}" type="image/png" sizes="96x96">
+<link rel="icon" href="${u('assets/img/icone-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="${u('assets/img/apple-touch-icon.png')}">
 <link rel="stylesheet" href="${versao('assets/css/estilo.css')}">
 <style>${CSS_LIVRO}</style>
@@ -2217,6 +2219,10 @@ function main() {
   mkdirSync(SAIDA, { recursive: true });
 
   cpSync(join(RAIZ, 'assets'), join(SAIDA, 'assets'), { recursive: true, filter: publicavel });
+
+  /* /favicon.ico na raiz: é onde os browsers e os robôs o procuram quando a
+     página não diz nada (antes dava 404). O ícone é o do Notion (_fonte/icone-512.png). */
+  cpSync(join(RAIZ, 'assets', 'img', 'favicon.ico'), join(SAIDA, 'favicon.ico'));
 
   /* /fotos/ ERA A FERRAMENTA DAS FOTOGRAFIAS: reduzia-as no telemóvel e
      mandava-as para a biblioteca por um Worker, com uma chave pessoal do
