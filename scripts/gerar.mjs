@@ -220,19 +220,13 @@ const TELEFONES = [1, 2].flatMap((n) => {
   return [{ numero: numero.trim(), texto: texto.trim(), internacional: `+351${numero.trim()}`, href: `tel:+351${numero.trim()}`, nota }];
 });
 const TELEFONE_1 = TELEFONES[0];
-/* Agrupados pela rede, pela ordem em que estão: dois do mesmo tipo partilham a
-   nota, como sempre se escreveu («961 053 363 · 916 228 513 (Chamada para a rede
-   móvel nacional)»); um fixo e um telemóvel levam cada um a sua. */
-const GRUPOS_DE_TELEFONES = TELEFONES.reduce((grupos, t) => {
-  const ultimo = grupos[grupos.length - 1];
-  if (ultimo && ultimo.nota === t.nota) ultimo.telefones.push(t);
-  else grupos.push({ nota: t.nota, telefones: [t] });
-  return grupos;
-}, []);
-/* «Telefones: 961 053 363 e 916 228 513 (Chamada para a rede móvel nacional)»,
-   em texto corrido (os Termos). */
-const TELEFONES_EM_TEXTO = `${TELEFONES.length > 1 ? 'Telefones' : 'Telefone'}: ${GRUPOS_DE_TELEFONES
-  .map((g) => `${g.telefones.map((t) => t.texto).join(' e ')} (${g.nota})`).join(' e ')}`;
+/* «Telefones: 961 053 363 (Chamada para a rede móvel nacional) e 916 228 513
+   (Chamada para a rede móvel nacional)», em texto corrido (os Termos). A nota vai
+   a seguir a CADA número, mesmo que dois sejam da mesma rede e ela se repita:
+   nunca uma só para vários, que deixa um deles sem a informação do custo da
+   chamada (DL 59/2021, art. 3.º). */
+const TELEFONES_EM_TEXTO = `${TELEFONES.length > 1 ? 'Telefones' : 'Telefone'}: ${TELEFONES
+  .map((t) => `${t.texto} (${t.nota})`).join(' e ')}`;
 
 /* O WhatsApp vai num endereço (wa.me/…), codificado: um valor estranho num
    commit à mão não sai do atributo. */
@@ -1961,13 +1955,12 @@ function paginaViatura(v) {
 
 function paginaContactos() {
   const s = def.stand;
-  /* Uma linha por rede: os números do mesmo tipo juntos, com a nota uma vez
-     (hoje, os dois telemóveis numa linha, como sempre); um fixo e um telemóvel,
-     cada um na sua linha, com a sua nota. Sem o telefone 2, só o 1 — antes
-     ficava «961 053 363 · » com uma ligação vazia. */
-  const telefones = GRUPOS_DE_TELEFONES.map((g) => `<li>${ic.tel}<span><b>${g.telefones
-    .map((t) => `<a href="${esc(t.href)}">${esc(t.texto)}</a>`).join('\n            · ')}</b>
-            <small>(${esc(g.nota)})</small></span></li>`).join('\n          ');
+  /* Uma linha por número, cada uma com a nota do custo da chamada da rede dele,
+     mesmo que dois sejam do mesmo tipo e a nota se repita (DL 59/2021: a
+     informação tem de estar junto de CADA número). Sem o telefone 2, só o 1 —
+     antes ficava «961 053 363 · » com uma ligação vazia. */
+  const telefones = TELEFONES.map((t) => `<li>${ic.tel}<span><b><a href="${esc(t.href)}">${esc(t.texto)}</a></b>
+            <small>(${esc(t.nota)})</small></span></li>`).join('\n          ');
   const email = EMAIL ? `
           <li>${ic.email}<span><b><a href="${esc(`mailto:${EMAIL}`)}">${esc(EMAIL)}</a></b></span></li>` : '';
   const corpo = `

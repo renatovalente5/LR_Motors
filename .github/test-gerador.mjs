@@ -163,6 +163,16 @@ try {
   certo(lixoEm(hoje).length === 0, `nenhuma das ${hoje.paginas().length} páginas tem «undefined», ligações vazias, separadores soltos ou linhas em branco`, lixoEm(hoje).slice(0, 5).join(' | '));
   const inicio = hoje.ler('index.html');
   certo(contar(inicio, /\(Chamada para a rede móvel nacional\)/g) === 6 && contar(inicio, /rede fixa/g) === 0, 'a página inicial tem a nota «rede móvel» nos 6 sítios onde há número ou botão que liga (cabeçalho, menu, rodapé ×2, «Venha ver ao vivo» e o «Ligar agora» dela) e nenhuma «rede fixa»');
+  /* A nota do custo da chamada vai junto de CADA número, mesmo que os dois
+     telemóveis sejam da mesma rede: nunca uma só para vários (DL 59/2021). */
+  const contactosHoje = hoje.ler('contactos/index.html');
+  const factosHoje = contactosHoje.match(/<ul class="visita__factos">([\s\S]*?)<\/ul>/)[1];
+  const linhasTelHoje = [...factosHoje.matchAll(/<li>(?:(?!<\/li>)[\s\S])*?href="tel:[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  certo(linhasTelHoje.length === 2 && linhasTelHoje[0].includes('961 053 363') && !linhasTelHoje[0].includes('916 228 513') && linhasTelHoje[1].includes('916 228 513')
+    && linhasTelHoje.every((l) => l.includes('(Chamada para a rede móvel nacional)')) && !/·\s*<a/.test(factosHoje),
+    'Contactos: os dois telemóveis, cada um na sua linha e cada um com a sua nota (não uma só para os dois)', linhasTelHoje.join(' ‖ '));
+  certo(hoje.ler('termos/index.html').includes('<li>Telefones: 961 053 363 (Chamada para a rede móvel nacional) e 916 228 513 (Chamada para a rede móvel nacional)</li>'),
+    'os Termos: a nota a seguir a cada um dos dois telemóveis', hoje.ler('termos/index.html').match(/<li>Telefone[^<]*<\/li>/));
   hoje.apagar();
 
   /* ================================================================== */
@@ -236,8 +246,8 @@ try {
     dois.contactos.telefone_1 = '253123456'; dois.contactos.telefone_1_texto = '253 123 456'; dois.contactos.telefone_2 = '221234567'; dois.contactos.telefone_2_texto = '22 123 4567';
     const g2 = gerar({ definicoes: dois });
     const f2 = g2.ler('contactos/index.html').match(/<ul class="visita__factos">([\s\S]*?)<\/ul>/)[1];
-    certo(g2.status === 0 && contar(f2, /href="tel:/g) === 2 && contar(f2, /\(Chamada para a rede fixa nacional\)/g) === 1 && !f2.includes('móvel')
-      && g2.ler('termos/index.html').includes(`<li>Telefones: 253 123 456 e 22 123 4567 ${FIXA}</li>`), 'dois fixos: partilham a nota, como os dois telemóveis de hoje');
+    certo(g2.status === 0 && contar(f2, /href="tel:/g) === 2 && contar(f2, /\(Chamada para a rede fixa nacional\)/g) === 2 && !f2.includes('móvel')
+      && g2.ler('termos/index.html').includes(`<li>Telefones: 253 123 456 ${FIXA} e 22 123 4567 ${FIXA}</li>`), 'dois fixos: cada um com a sua nota, mesmo repetida (nunca uma só para os dois)');
     g2.apagar();
   }
 
