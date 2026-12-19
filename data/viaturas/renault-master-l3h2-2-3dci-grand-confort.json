@@ -1,0 +1,41 @@
+{
+  "marca": "Renault",
+  "modelo": "Master L3H2",
+  "versao": "2.3dci GRAND CONFORT",
+  "tipo": "carro",
+  "carrocaria": "Comercial",
+  "preco": 22900,
+  "iva_dedutivel": true,
+  "publicado": true,
+  "estado": "disponivel",
+  "destaque": false,
+  "ordem": 150,
+  "fotos": [
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-3b198119.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-7cad0b05.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-d180c0fb.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-243ac5cf.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-7a794a16.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-ee747127.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-63b49b4f.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-9d25188e.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-a88575f4.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-845b60f6.jpg",
+    "assets/veiculos/renault-master-l3h2-2-3dci-grand-confort/renault-master-l3h2-2-3dci-grand-confort-28f99b67.jpg"
+  ],
+  "ano": 2022,
+  "mes": "Junho",
+  "km": 130000,
+  "potencia": 135,
+  "cilindrada": 2299,
+  "lugares": 3,
+  "origem": "Importado",
+  "equipamento": [
+    "Sensores estacionamento",
+    "Ecrã touch",
+    "Cruise control",
+    "Limitador velocidade",
+    "Sensores luz e chuva"
+  ],
+  "descricao": "Absolutamente como nova, pronta a trabalhar!"
+}
