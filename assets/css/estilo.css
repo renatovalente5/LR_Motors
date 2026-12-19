@@ -69,7 +69,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* `scroll-padding-top` porque o cabeçalho é pegajoso: sem isto, tudo o que se
    alcança por âncora — incluindo o «Saltar para o conteúdo» — aterrava debaixo
-   da barra. */
+   da barra. A mesma medida está nos botões da barra do cabeçalho
+   (`scroll-margin`). */
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--h-topo) + .5rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -232,6 +233,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
      e o contacto 261 px, o que a deixava 67 px à esquerda do centro real. */
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.2rem;
 }
+/* O foco num botão ou ligação da barra não pode fazer a página subir (19 dez
+   2026). Presos no cimo, ficam dentro do `scroll-padding-top` do `html` (o das
+   âncoras), e os navegadores rolavam para os «mostrar»: com o Tab ou um
+   .focus() a meio da página, o Chrome subia centenas de px e o Safari dezenas.
+   A margem desce essa medida (P) a zona que o foco quer ver, e assim anula o
+   scroll-padding só nestes botões: as âncoras e as ligações da página
+   escondidas debaixo do cabeçalho continuam a aparecer. P tem de ser igual ao
+   `scroll-padding-top` do `html`: se um mudar, muda o outro. */
+.topo__barra a, .topo__barra button { scroll-margin: calc(-1 * (var(--h-topo) + .5rem)) 0 calc(var(--h-topo) + .5rem); }
 
 /* O logótipo fica à esquerda da barra e na cor original da marca — o SVG é todo
    `currentColor`, por isso basta a cor daqui. O `justify-self` é o que o encosta
