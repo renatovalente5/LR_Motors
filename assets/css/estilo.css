@@ -145,9 +145,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
 /* ======================================================== CABEÇALHO ===== */
-/* O logótipo entra grande e encolhe ao descer — é o pedido do cliente. Faz-se
-   com duas variáveis e uma classe, e não com JS a escrever estilos: assim a
-   transição é do CSS e o `prefers-reduced-motion` desliga-a de graça. */
+/* O logótipo entra grande e encolhe ao descer — é o pedido do cliente. Desde
+   19 dez 2026 encolhe A ACOMPANHAR O DEDO, e não de uma vez ao passar os 90 px:
+   a subir depressa até ao topo, a cápsula chegava pequena e só depois crescia
+   (o Renato: «tem de ser fluido e ir direto para o sitio certo»). */
 /* O cabeçalho é uma barra FLUTUANTE: o <header> é transparente e pega-se
    descolado do topo; a barra vive lá dentro, arredondada e afastada das margens.
    É o desenho do stand que serviu de referência.
@@ -155,52 +156,82 @@ button, input, select, textarea { font: inherit; color: inherit; }
    A barra é clara em todas as páginas porque o logótipo tem de aparecer na cor
    original da marca. Sobre o hero, que é navy, destaca-se com força; sobre as
    páginas claras é o contorno e a sombra que a separam do fundo. */
-/* O afastamento do topo é PADDING do cabeçalho, não `top: 14px`: assim a folga
-   existe tanto em repouso como quando fica pegado, e o que passa por trás dela
-   é a página, como na referência. */
-/* O afastamento do topo é PADDING do cabeçalho, não `top: 14px`: assim a folga
-   existe tanto em repouso como quando fica pegado, e o que passa por trás dela
-   é a página, como na referência.
+/* O afastamento do topo é PADDING do cabeçalho (14 px): assim a folga existe
+   tanto em repouso como quando fica pegado, e o que passa por trás dela é a
+   página, como na referência. As peças de dentro prendem-se logo abaixo dela
+   (`top: 14px`).
 
    A faixa é TRANSPARENTE e a cápsula flutua sobre o que vier por baixo — sobre
    a fotografia do hero na inicial, sobre o fundo claro nas outras páginas. Já
    tentei pôr aqui uma faixa branca de bordo a bordo e o cliente preferiu assim;
    fica registado para não se voltar a mexer sem lho perguntar. */
+/* A POSIÇÃO é toda do CSS, com `sticky` encaixados: o que viesse do JavaScript
+   chegava um fotograma atrasado e saltava. Do site.js só vem o --p, de 0 no
+   topo a 1 depois de descer a diferença (Δ) entre o cabeçalho grande e o
+   pequeno, que faz o TAMANHO do logótipo.
+   - O <header> tem sempre a altura grande e prende-se com Δ fora do ecrã, por
+     cima (`top: -Δ`): ao descer, o fundo dele sobe à mesma velocidade da
+     página, até ficar no tamanho pequeno.
+   - A cápsula são duas peças brancas com o mesmo contorno. A de cima (::before)
+     prende-se aos 14 px, com os cantos redondos de cima. A de baixo (::after)
+     tem a altura da cápsula pequena e vai colada ao fundo do <header>, com os
+     cantos de baixo e a sombra. A de cima tapa os cantos de cima da de baixo,
+     e juntas dão sempre uma cápsula só, dos 14 px ao fundo do <header>.
+   - A fila do logótipo, da navegação e do contacto (.topo__barra) tem a altura
+     da cápsula pequena, começa a Δ/2, ao centro da grande, e prende-se também
+     aos 14 px.
+   O <header> fica no fluxo com a altura grande e já não empurra a página ao
+   encolher. É `flow-root` para as margens de dentro não saírem dele.
+                   cabeçalho   cápsula    logótipo
+     computador     98 → 78    84 → 64    52 → 38
+     até 1180 px    86 → 74    72 → 60    42 → 34 */
 .topo {
-  position: sticky; top: 0; z-index: 60;
+  --topo-max: var(--h-topo); --topo-min: 78px; --logo-max: 52px; --logo-min: 38px; --p: 0;
+  --delta: calc(var(--topo-max) - var(--topo-min));
+  --capsula: calc(var(--topo-min) - 14px);
+  position: sticky; top: calc(-1 * var(--delta)); z-index: 60;
+  display: flow-root; height: var(--topo-max);
   padding: 14px var(--gutter) 0; pointer-events: none;
 }
 .topo > * { pointer-events: auto; }
 /* A barra é CLARA para o logótipo poder ir na sua cor, o azul #004AAD da marca.
-   Azul sobre o navy escuro que estava aqui antes não tinha contraste nenhum. */
-.topo__barra {
-  max-width: var(--larg); margin-inline: auto; padding-inline: 2rem;
-  border-radius: 20px;
-  background: var(--carta); color: var(--tinta);
-  /* O contorno e a sombra são o que separa a cápsula do fundo nas páginas
-     claras, onde ela é quase da cor da página. Sobre o hero escuro nem se
-     notam. */
+   Azul sobre o navy escuro que estava aqui antes não tinha contraste nenhum.
+   O contorno e a sombra são o que separa a cápsula do fundo nas páginas
+   claras, onde ela é quase da cor da página. Sobre o hero escuro nem se
+   notam. */
+.topo::before, .topo::after {
+  content: ''; max-width: var(--larg); margin-inline: auto;
+  background: var(--carta);
   border: 1px solid rgba(14, 23, 38, .07);
+  pointer-events: auto;
+}
+/* A peça de cima fica 20 px (o raio) mais baixa do que a cápsula pequena, para
+   nunca chegar aos cantos de baixo; a margem negativa tira-lhe o lugar. */
+.topo::before {
+  display: block; position: sticky; top: 14px;
+  height: calc(var(--capsula) - 20px); margin-bottom: calc(20px - var(--capsula));
+  border-bottom: 0; border-radius: 20px 20px 0 0;
+}
+.topo::after {
+  position: absolute; z-index: -1; left: var(--gutter); right: var(--gutter); bottom: 0;
+  height: var(--capsula); border-radius: 20px;
   box-shadow: 0 2px 10px -4px rgba(14, 23, 38, .12);
+  transition: box-shadow var(--t);
+}
+/* Ao descer, a cápsula levanta-se um pouco mais do fundo. */
+.topo--encolhido::after { box-shadow: 0 8px 26px -12px rgba(14, 23, 38, .3); }
+/* O contorno transparente deixa o conteúdo onde estava, dentro do da cápsula. */
+.topo__barra {
+  position: sticky; top: 14px;
+  max-width: var(--larg); margin: calc(var(--delta) / 2) auto 0; padding-inline: 2rem;
+  height: var(--capsula); border: 1px solid transparent;
+  color: var(--tinta);
   /* Logótipo, navegação e contacto. As colunas laterais são AMBAS 1fr para a
      navegação cair no centro exacto da barra. Com `auto 1fr auto` ela ficava
      centrada na coluna do meio, que não é o meio da barra: o logótipo tem 127 px
      e o contacto 261 px, o que a deixava 67 px à esquerda do centro real. */
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.2rem;
-  transition: height var(--t), box-shadow var(--t);
 }
-/* Ao descer, a cápsula levanta-se um pouco mais do fundo. */
-.topo--encolhido .topo__barra { box-shadow: 0 8px 26px -12px rgba(14, 23, 38, .3); }
-
-/* As alturas do cabeçalho estão escritas à mão em vez de virem de `var()`.
-   Aprendido à força: com `height: var(--h-topo)` e a variável a ser redefinida
-   no ANCESTRAL (.topo--encolhido), a transição do Chrome não reage e a altura
-   fica presa no valor inicial — medido, e só com `transition: none` é que
-   obedecia. Mudar o valor no próprio elemento, por um selector descendente,
-   transiciona sempre. O `--h-topo` continua a existir para os `top:` das
-   coisas pegajosas, onde não há transição nenhuma. */
-.topo__barra { height: 84px; }
-.topo--encolhido .topo__barra { height: 64px; }
 
 /* O logótipo fica à esquerda da barra e na cor original da marca — o SVG é todo
    `currentColor`, por isso basta a cor daqui. O `justify-self` é o que o encosta
@@ -212,11 +243,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
    na barra e não na coluna — não sai do sítio. Antes ficava a 20 px de um canto
    com 20 px de raio, o que o deixava espremido contra a curva. */
 .marca { display: inline-flex; align-items: center; color: var(--azul); justify-self: start; }
-.marca svg, .marca img { height: 52px; width: auto; transition: height var(--t); }
+/* A altura sai do --p (alturas a sério, nunca `scale()`, que desfoca). A
+   transição (.25 s, ease-out) é para crescer sem salto quando se chega ao topo
+   depressa: os 14 px nunca andam mais de 2,5 px num fotograma. */
+.marca svg, .marca img { height: calc(var(--logo-max) - (var(--logo-max) - var(--logo-min)) * var(--p)); width: auto; transition: height .25s ease-out; }
 /* O gorro de Natal (no Natal) sai da caixa do SVG, para cima e para a esquerda:
    assim o logótipo não encolhe para lhe dar lugar. Encolhe com ele ao descer. */
 .marca svg, .rodape__marca svg { overflow: visible; }
-.topo--encolhido .marca svg, .topo--encolhido .marca img { height: 38px; }
 
 /* ---- navegação, ao centro da barra */
 .topo__nav { display: flex; align-items: center; gap: .35rem; min-width: 0; justify-self: center; }
@@ -276,11 +309,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Abaixo de 1180 px não cabem as três zonas: fica logótipo à esquerda e
    hamburguer à direita, como no telemóvel do stand de referência. */
 @media (max-width: 1180px) {
-  .topo__barra { grid-template-columns: auto 1fr; height: 72px; padding-inline: 1.25rem; }
-  .topo--encolhido .topo__barra { height: 60px; }
+  .topo { --topo-min: 74px; --logo-max: 42px; --logo-min: 34px; }
+  .topo__barra { grid-template-columns: auto 1fr; padding-inline: 1.25rem; }
   .topo__nav, .topo__dir { display: none; }
-  .marca svg, .marca img { height: 42px; }
-  .topo--encolhido .marca svg, .topo--encolhido .marca img { height: 34px; }
+}
+/* Com «reduzir movimento», o cabeçalho e o logótipo ficam logo pequenos e não
+   mexem. Depois da regra de cima, para ganhar às medidas dela. */
+@media (prefers-reduced-motion: reduce) {
+  .topo { --topo-max: var(--topo-min); --logo-max: var(--logo-min); }
 }
 
 /* Vive dentro da barra clara, por isso é escuro sobre claro. */

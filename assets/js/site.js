@@ -9,22 +9,59 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ------------------------------------------------ cabeçalho que encolhe */
-  /* O logótipo entra grande e encolhe ao descer. O trabalho é todo do CSS —
-     aqui só se liga e desliga uma classe, e com histerese: sem ela, parar
-     exactamente no limiar põe o cabeçalho a saltar entre os dois tamanhos. */
+  /* O logótipo entra grande e encolhe ao descer, a acompanhar o dedo (o Renato,
+     19 dez 2026: a subir depressa até ao topo, a cápsula chegava pequena e só
+     depois crescia — «tem de ser fluido e ir direto para o sitio certo»).
+
+     A posição é toda do CSS (`sticky` encaixados, ver o cabeçalho no
+     estilo.css): se viesse daqui, chegava um fotograma atrasada e saltava. Daqui
+     só vem o --p, de 0 a 1 enquanto se desce a diferença entre o cabeçalho
+     grande e o pequeno (--topo-max e --topo-min no CSS), que faz o tamanho do
+     logótipo. As medidas leem-se ao abrir, no resize, no load e quando muda o
+     «reduzir movimento», nunca a cada fotograma; e só com o CSS carregado:
+     medir antes dele fazia o Safari calcular os estilos sem o CSS, e o
+     logótipo animava quando ele chegasse. Enquanto não houver medidas, volta a
+     medir ao rolar.
+
+     A sombra mais funda (a classe) continua com histerese — entra aos 90 px e
+     só sai abaixo dos 40: sem ela, parar exactamente no limiar punha-a a
+     piscar. */
   (function () {
     var topo = $('#topo');
     if (!topo) return;
-    var ENCOLHE = 90, CRESCE = 40, encolhido = false, agendado = false;
+    var ENCOLHE = 90, CRESCE = 40, encolhido = false;
+    var folhas = $$('link[rel="stylesheet"]');
+    var reduzir = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var encolher = 0, medido = false, pAgora = -1;
+    function cssPronto() {
+      for (var i = 0; i < folhas.length; i++) if (!folhas[i].sheet) return false;
+      return true;
+    }
+    function medir() {
+      if (!cssPronto()) return;
+      var cs = getComputedStyle(topo);
+      var max = parseFloat(cs.getPropertyValue('--topo-max'));
+      var min = parseFloat(cs.getPropertyValue('--topo-min'));
+      medido = isFinite(max) && isFinite(min);
+      encolher = medido ? Math.max(0, max - min) : 0;
+    }
     function avaliar() {
-      agendado = false;
       var y = window.scrollY || document.documentElement.scrollTop;
       if (!encolhido && y > ENCOLHE) { encolhido = true; topo.classList.add('topo--encolhido'); }
       else if (encolhido && y < CRESCE) { encolhido = false; topo.classList.remove('topo--encolhido'); }
+      if (!medido) medir();
+      if (!medido) return;
+      // sem diferença entre as alturas («reduzir movimento») fica logo pequeno
+      var p = encolher ? Math.round(Math.min(1, Math.max(0, y / encolher)) * 1000) / 1000 : 1;
+      if (p !== pAgora) { pAgora = p; topo.style.setProperty('--p', String(p)); }
     }
-    window.addEventListener('scroll', function () {
-      if (!agendado) { agendado = true; requestAnimationFrame(avaliar); }
-    }, { passive: true });
+    function remedir() { medido = false; avaliar(); }
+    window.addEventListener('scroll', avaliar, { passive: true });
+    window.addEventListener('resize', remedir, { passive: true });
+    window.addEventListener('load', remedir);
+    folhas.forEach(function (l) { l.addEventListener('load', remedir); });
+    if (reduzir && reduzir.addEventListener) reduzir.addEventListener('change', remedir);
+    else if (reduzir && reduzir.addListener) reduzir.addListener(remedir);
     avaliar();
   })();
 
