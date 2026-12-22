@@ -999,8 +999,8 @@ ${rodape()}
      modal com dois interruptores, uma caixa de «mais informações» e um botão de
      fechar — maquinaria para uma decisão que é binária: carregar o mapa do
      Google, ou não. Não há mais nada para consentir, porque o site não instala
-     cookie nenhum: não tem analítica, publicidade, tipos de letra externos nem
-     embeds além do mapa.
+     cookie nenhum: não tem publicidade, tipos de letra externos nem embeds além
+     do mapa, e as visitas contam-se sem guardar nada.
 
      Ficaram dois botões e nada mais. Quem quiser mudar de ideias carrega em
      «Preferências» no rodapé, que faz reaparecer esta mesma barra — em vez de
@@ -2318,6 +2318,7 @@ function main() {
        e do particípio teria de acompanhar o modelo — «O BMW», mas «A Smart» —
        e escrevê-lo à mão dava frases erradas mal entrasse a marca seguinte.
        Concordar com «viatura» é sempre certo, e é o que o cartão já diz. */
+    /* A visita conta-se no stub, antes do salto: a listagem já só veria este site como origem. */
     const legenda = 'Esta viatura já foi vendida. Veja as viaturas em stock na LR Motors, em Vila Verde.';
 
     escrever(`viaturas/${v.slug}/index.html`, `<!doctype html>
@@ -2328,6 +2329,7 @@ function main() {
 <meta name="color-scheme" content="light dark">
 <title>${esc(tituloLongo(v))} — vendido | LR Motors</title>
 <meta name="description" content="${esc(legenda)}">
+<script>try { if (!navigator.webdriver) navigator.sendBeacon('/visita', JSON.stringify({ c: location.pathname, o: document.referrer ? new URL(document.referrer).hostname : '' })); } catch (e) {}</script>
 <meta http-equiv="refresh" content="0; url=${esc(comAncora)}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(tituloLongo(v))} — vendido">

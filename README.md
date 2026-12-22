@@ -155,8 +155,9 @@ Verificado para um stand de usados (Lda) em Vila Verde:
 - **Garantia**: página própria a explicar o DL 84/2021 — 3 anos, reduzíveis a
   18 meses em usados só por acordo escrito.
 - **Preços** em euros com impostos incluídos (DL 138/90).
-- **Sem cookies**: o site não tem analítica, publicidade, tipos de letra
-  externos nem *embeds*. Por isso **não tem banner de cookies** — não é preciso.
+- **Sem cookies**: o site não tem publicidade, tipos de letra externos nem
+  *embeds*, e as visitas contam-se sem guardar nada no browser (`/visita`, o
+  contador comum da R-Digital). Por isso **não tem banner de cookies** — não é preciso.
   O mapa do Google só carrega depois de a pessoa carregar no botão.
 - **Custo da chamada** indicado junto de cada número (DL 59/2021).
 - O site é uma **montra**: não vende, não reserva e não recebe pagamentos, pelo

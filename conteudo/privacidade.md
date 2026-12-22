@@ -5,7 +5,7 @@ descricao: Como a LR Motors trata os dados pessoais de quem visita o site e nos 
 
 # Política de privacidade
 
-_Última atualização: 15 de dezembro de 2026_
+_Última atualização: 22 de dezembro de 2026_
 
 ## Quem trata os seus dados
 
@@ -17,9 +17,11 @@ Não temos encarregado de proteção de dados, por não estarmos abrangidos por 
 
 ## Que dados recolhemos, e porquê
 
-Este site é uma montra. **Não recolhe dados de quem apenas o consulta**: não usa cookies de análise, não tem publicidade, não integra redes sociais e não carrega tipos de letra nem outros recursos de terceiros.
+Este site é uma montra. **Não recolhe dados pessoais de quem apenas o consulta**: não usa cookies de análise, não tem publicidade, não integra redes sociais e não carrega tipos de letra nem outros recursos de terceiros.
 
-Recolhemos dados apenas quando é o próprio a contactar-nos:
+Para saber quantas visitas o site tem, contamos as páginas vistas no próprio site, sem guardar nada no seu navegador nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país. A base legal é o nosso interesse legítimo, nos termos do artigo 6.º, n.º 1, alínea f) do RGPD.
+
+Recolhemos dados pessoais apenas quando é o próprio a contactar-nos:
 
 - **Se nos telefonar ou escrever por WhatsApp**, ficamos com o seu número e com o conteúdo da conversa. A base legal é a execução de diligências pré-contratuais a seu pedido, nos termos do artigo 6.º, n.º 1, alínea b) do RGPD.
 - **Se comprar uma viatura**, tratamos os dados necessários ao contrato, ao registo de propriedade e às obrigações fiscais e de garantia. A base legal é a execução do contrato e o cumprimento de obrigações legais.
@@ -48,7 +50,7 @@ Se entender que os seus dados não estão a ser tratados corretamente, pode apre
 
 ## Cookies
 
-**Este site não instala cookies.** Não temos análise de tráfego, publicidade, redes sociais embutidas nem tipos de letra de terceiros. Não há nada a autorizar para navegar por aqui.
+**Este site não instala cookies**, nem para contar as visitas. Não temos publicidade, redes sociais embutidas nem tipos de letra de terceiros. Não há nada a autorizar para navegar por aqui.
 
 A única exceção é o **mapa**, que aparece na página inicial e na página de contactos. Como é fornecido pelo Google, só é carregado depois de o autorizar — com «Aceitar» no aviso que aparece na primeira visita, ou no botão «Carregar o mapa» que fica no lugar do mapa. Enquanto não o autorizar, nada é pedido ao Google e nenhum cookie é instalado. Se o autorizar, o Google (Google Ireland Ltd.) recebe o seu endereço IP e pode gravar cookies no seu aparelho; aplicam-se as políticas do Google, que pode consultar em [policies.google.com/privacy](https://policies.google.com/privacy).
 
