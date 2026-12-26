@@ -1140,6 +1140,17 @@ main > .hero:first-child { margin-top: calc(-1 * var(--h-topo)); padding-top: va
 .texto ul { list-style: disc; padding-left: 1.3rem; margin-bottom: 1rem; }
 .texto a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
 .texto strong { color: var(--tinta); }
+/* A tabela dos serviços que recebem dados (Privacidade). Num telemóvel as quatro colunas não cabem e alargavam a página: cada serviço passa a um bloco. */
+.destinatarios { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .92rem; color: var(--tinta-2); }
+.destinatarios th, .destinatarios td { padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: top; }
+.destinatarios th { color: var(--tinta); }
+@media (max-width: 700px) {
+  .destinatarios, .destinatarios tbody, .destinatarios tr, .destinatarios td { display: block; }
+  .destinatarios thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .destinatarios tr { padding: .75rem 0; border-bottom: 1px solid var(--borda); }
+  .destinatarios td { padding: .1rem 0; border: 0; }
+  .destinatarios td:first-child { font-weight: 700; color: var(--tinta); }
+}
 
 /* ==================================================== AJUSTES E NOVIDADES == */
 
