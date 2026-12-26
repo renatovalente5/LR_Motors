@@ -5,7 +5,7 @@ descricao: Como a LR Motors trata os dados pessoais de quem visita o site e nos 
 
 # Política de privacidade
 
-_Última atualização: 22 de dezembro de 2026_
+_Última atualização: 26 de dezembro de 2026_
 
 ## Quem trata os seus dados
 
@@ -30,7 +30,7 @@ Não fazemos decisões automatizadas nem definição de perfis. Não transferimo
 
 ## Durante quanto tempo
 
-Pedidos de informação que não deram origem a negócio: até 1 ano. Documentos de venda e faturação: 10 anos, por imposição fiscal. Documentação de garantia: durante o prazo de garantia e mais 3 anos.
+Pedidos de informação que não deram origem a negócio: enquanto fizerem falta para responder. Documentos de venda e faturação: 10 anos, por imposição fiscal. Documentação de garantia: durante o prazo de garantia e mais 3 anos.
 
 ## A quem comunicamos
 
