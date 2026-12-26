@@ -52,7 +52,7 @@ def montar(pasta_fotos='carro', fotos=None):
         shutil.rmtree(arvore / 'assets')
     for d in ('scripts', '.github', f'assets/veiculos/{pasta_fotos}', 'data/viaturas/vendidas'):
         (arvore / d).mkdir(parents=True, exist_ok=True)
-    for f in ('otimizar-imagens.py', 'gerar.mjs'):
+    for f in ('otimizar-imagens.py', 'gerar.mjs', 'assinatura-r-digital.mjs'):
         shutil.copy(RAIZ / 'scripts' / f, arvore / 'scripts' / f)
     # O gerador lê as regras dos dados (o horário que dá ao Google, a nota do
     # custo da chamada de cada telefone) e escreve os avisos pelo consola.mjs:

@@ -1477,6 +1477,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--h-topo)); padding-top: va
 /* --------------------------------------------------------- rodapé legal -- */
 .rodape__legal { justify-content: space-between; }
 .rodape__copy { order: -1; margin: 0; }
+.assinatura-rd { font-size: .85rem; }
 /* A hora da última publicação, a seguir ao copyright. Discreta de propósito: é
    informação de confiança, não é um anúncio. Numa linha própria em telemóvel. */
 .rodape__links { margin-left: auto; }
@@ -1495,7 +1496,7 @@ main > .hero:first-child { margin-top: calc(-1 * var(--h-topo)); padding-top: va
   cursor: pointer; background: var(--carta); color: var(--tinta);
   border: 1px solid var(--borda-forte); box-shadow: var(--sombra);
   opacity: 0; visibility: hidden; transform: translateY(10px);
-  transition: opacity var(--t), transform var(--t), visibility var(--t), border-color var(--t), color var(--t);
+  transition: opacity var(--t), transform var(--t), visibility var(--t), border-color var(--t), color var(--t), translate var(--t);
 }
 .subir--dentro { opacity: 1; visibility: visible; transform: none; }
 .subir:hover { border-color: var(--azul); color: var(--azul); }
@@ -1510,6 +1511,8 @@ body.cc-visivel .subir { opacity: 0; visibility: hidden; transform: translateY(1
 .cc-barra.no-fim, .subir.no-fim { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility 0s .25s; }
 /* Acima da barra de contacto do telemóvel, como a de cookies. */
 @media (max-width: 760px) { .subir { bottom: 84px; } }
+/* no fim da página, sobe para cima da faixa da R-Digital */
+.assinatura-rd-vista .subir { translate: 0 -48px; }
 
 /* ------------------------------------------------------- consentimento --- */
 /* Barra em baixo + painel de preferências, na forma do guiadepraias.pt. Medido
@@ -1600,3 +1603,19 @@ body.cc-visivel .subir { opacity: 0; visibility: hidden; transform: translateY(1
 .painel__promo { font-size: .86rem; color: var(--tinta-2); margin-top: .35rem; }
 .painel__promo s { color: var(--tinta-3); }
 .selo--promo { background: #FFF4E5; color: #8A4B00; }
+
+/* ——— assinatura-r-digital 1.2.0: vem de ~/Websites/_ferramentas/assinatura-r-digital; atualiza-se com o instalar.mjs de lá ——— */
+/* A cor e o tamanho das letras são os do «©» de cada site: dão-se em .assinatura-rd, na folha dele. O fundo é um véu por cima da cor do rodapé. */
+.assinatura-rd { display: flex; justify-content: center; padding-bottom: env(safe-area-inset-bottom); text-transform: none; white-space: nowrap; background: rgb(0 0 0 / .05); background: color-mix(in srgb, currentColor 9%, transparent); }
+.assinatura-rd--escuro { background: rgb(0 0 0 / .22); }
+.assinatura-rd--preto { background: rgb(255 255 255 / .08); }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { display: inline-flex; align-items: baseline; column-gap: .5em; min-height: 48px; margin: 0; padding: 0 16px; color: inherit; font: inherit; line-height: 1.4; letter-spacing: inherit; text-decoration: none; }
+.assinatura-rd.assinatura-rd .assinatura-rd__logotipo { flex: none; width: 76.4px; height: 16px; margin: 15px 0 0; overflow: visible; color: inherit; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao:focus-visible { outline-offset: -6px; }
+/* só no iPhone, posta pelo assinatura.js: a cor da faixa segue por trás da barra do Safari */
+.assinatura-rd { isolation: isolate; }
+.assinatura-rd.assinatura-rd .assinatura-rd__ligacao { position: relative; z-index: 1; } /* as letras ficam por cima da tira */
+.assinatura-rd__tira { position: fixed; right: 0; bottom: 0; left: 0; height: 8px; visibility: hidden; pointer-events: none; }
+@media print { .assinatura-rd__tira { display: none; } }
+@media (hover: hover) { .assinatura-rd .assinatura-rd__ligacao:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; } }
+/* ——— fim da assinatura-r-digital ——— */

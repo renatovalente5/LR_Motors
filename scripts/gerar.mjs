@@ -40,6 +40,7 @@ import {
   GARANTIA_BENS, GARANTIA_USADOS_18, procurarFrasesProibidas,
   destinatariosHtml, frasesPrivacidade, verificarIdentificacao, verificarProduto,
 } from '../legal-comum/index.mjs';
+import { assinatura } from './assinatura-r-digital.mjs';
 
 /* Cada peça da biblioteca sai entre marcadores, como o CLI dela faz: é por eles
    que o verificar-versoes.mjs vê que versão está no ar. */
@@ -931,6 +932,7 @@ function rodape() {
       </ul>
     </div>
   </div>
+  ${assinatura({ tom: 'preto' })}
 </footer>`;
 }
 

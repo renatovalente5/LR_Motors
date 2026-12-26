@@ -36,6 +36,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync, execFileSync } from 'node:child_process';
 import * as R from './regras.mjs';
+import { conferirAssinatura } from '../scripts/assinatura-r-digital.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TMP = mkdtempSync(join(tmpdir(), 'lr-gerador-'));
@@ -161,6 +162,8 @@ try {
   certo(paginasComDealer.length >= 5 && paginasComDealer.every((p) => JSON.stringify(dealer(hoje.ler(p)).openingHoursSpecification) === JSON.stringify(aMao)),
     `o horário do JSON-LD sai dos dados e é, nas ${paginasComDealer.length} páginas com o stand, o que estava escrito à mão (segunda a sexta 9-19, sábado 9-13, o domingo fechado não vai)`);
   certo(lixoEm(hoje).length === 0, `nenhuma das ${hoje.paginas().length} páginas tem «undefined», ligações vazias, separadores soltos ou linhas em branco`, lixoEm(hoje).slice(0, 5).join(' | '));
+  const semFaixa = hoje.paginas().flatMap((p) => conferirAssinatura(hoje.ler(p)).map((e) => `${p}: ${e}`));
+  certo(semFaixa.length === 0, 'todas as páginas acabam na faixa «Desenvolvido por R-Digital»', semFaixa.slice(0, 5).join(' | '));
   const inicio = hoje.ler('index.html');
   certo(contar(inicio, /\(Chamada para a rede móvel nacional\)/g) === 6 && contar(inicio, /rede fixa/g) === 0, 'a página inicial tem a nota «rede móvel» nos 6 sítios onde há número ou botão que liga (cabeçalho, menu, rodapé ×2, «Venha ver ao vivo» e o «Ligar agora» dela) e nenhuma «rede fixa»');
   /* A nota do custo da chamada vai junto de CADA número, mesmo que os dois
