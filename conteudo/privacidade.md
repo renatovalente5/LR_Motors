@@ -5,7 +5,7 @@ descricao: Como a LR Motors trata os dados pessoais de quem visita o site e nos 
 
 # Política de privacidade
 
-_Última atualização: 26 de dezembro de 2026_
+_Última atualização: 27 de dezembro de 2026_
 
 ## Quem trata os seus dados
 
@@ -36,7 +36,7 @@ Pedidos de informação que não deram origem a negócio: enquanto fizerem falta
 
 Só a quem é necessário para o serviço: conservatória do registo automóvel, seguradoras e instituições de crédito quando o cliente pede financiamento, contabilidade e autoridades quando a lei obriga. Não vendemos nem cedemos dados para fins comerciais de terceiros.
 
-Além destes, há os serviços de que o site e os nossos canais dependem, e que por isso recebem dados — o alojamento do site, o mapa (só depois de o autorizar), o WhatsApp e as nossas páginas nas redes sociais. São estes, e só estes:
+Além destes, há os serviços de que o site e os nossos canais dependem, e que por isso recebem dados — o alojamento do site, o mapa (só depois de o autorizar), o WhatsApp, as nossas páginas nas redes sociais e quem mantém o site. São estes, e só estes:
 
 {{privacidade.destinatarios}}
 

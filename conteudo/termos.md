@@ -5,7 +5,7 @@ descricao: Condições de utilização do site da LR Motors e informação legal
 
 # Termos e condições
 
-_Última atualização: 4 de agosto de 2026_
+_Última atualização: 27 de dezembro de 2026_
 
 ## Identificação
 
@@ -35,8 +35,6 @@ Todas as viaturas anunciadas são **usadas**, salvo indicação expressa em cont
 Os preços indicados são em euros, correspondem ao **preço final a pronto pagamento** e incluem todos os impostos, taxas e encargos aplicáveis. Incluem também o registo (averbamento) da viatura em nome do comprador.
 
 Esforçamo-nos por manter o stock e as características de cada viatura rigorosamente atualizados. Ainda assim, pode acontecer que uma viatura seja vendida antes de o anúncio ser retirado, ou que exista um erro de escrita. **Nenhum anúncio vincula a LR Motors a vender por preço manifestamente errado.** Confirme sempre connosco a disponibilidade e as características antes de se deslocar.
-
-As fotografias são das viaturas reais que temos em stock. Não usamos imagens de catálogo do fabricante.
 
 ## Garantia
 

@@ -2500,6 +2500,7 @@ const PRIVACIDADE = {
   whatsapp: WHATSAPP !== '',
   instagram: REDES.instagram !== '',
   facebookPage: REDES.facebook !== '',
+  manutencao: { nome: 'R-Digital' },
   repositorioPublico: true,
   ...fornecedorDeEmail(EMAIL),
 };
