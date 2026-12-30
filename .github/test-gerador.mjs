@@ -164,6 +164,28 @@ try {
   certo(lixoEm(hoje).length === 0, `nenhuma das ${hoje.paginas().length} páginas tem «undefined», ligações vazias, separadores soltos ou linhas em branco`, lixoEm(hoje).slice(0, 5).join(' | '));
   const semFaixa = hoje.paginas().flatMap((p) => conferirAssinatura(hoje.ler(p)).map((e) => `${p}: ${e}`));
   certo(semFaixa.length === 0, 'todas as páginas acabam na faixa «Desenvolvido por R-Digital»', semFaixa.slice(0, 5).join(' | '));
+
+  /* A FAIXA DA HORA DO IPHONE. O Safari pinta-a com a cor do que estiver preso ao
+     cimo do ecrã, e guarda a última que viu enquanto essa peça estiver na página.
+     Com o menu aberto tirava o branco dele ao cabeçalho, que nunca sai, e a hora
+     ficava branca para sempre, também por cima do rodapé escuro (30 dez 2026). As
+     duas peças do cimo é que lhe dão a cor e a tiram; aqui prova-se o que ele
+     precisa de encontrar para as ler. */
+  const css = hoje.ler('assets/css/estilo.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  const regra = (sel) => Object.fromEntries([...css.matchAll(new RegExp(`(?:^|[}\\n])\\s*${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`, 'g'))]
+    .flatMap((m) => m[1].split(';')).map((d) => d.split(/:(.*)/s).slice(0, 2).map((x) => x.trim())).filter(([k]) => k));
+  const [peca, aberta, doMenu, vazia, topo, menu, menuAberto] = ['.topo__hora', 'body.menu-aberto .topo__hora', '.topo__hora--menu', '.topo__hora--vazia', '.topo', '.menu', 'body.menu-aberto .menu'].map(regra);
+  const seg = (t) => parseFloat(String(t).match(/(\d*\.?\d+)s\b/)?.[1]);
+  const comMenu = hoje.paginas().filter((p) => hoje.ler(p).includes('id="menu"'));
+  const semPecas = comMenu.filter((p) => !/<\/a>\s*<i class="topo__hora topo__hora--vazia" aria-hidden="true"><\/i><i class="topo__hora topo__hora--menu" aria-hidden="true"><\/i>\s*<header class="topo"/.test(hoje.ler(p)));
+  certo(comMenu.length > 5 && semPecas.length === 0, `a hora no iPhone: nas ${comMenu.length} páginas com menu, as duas peças do cimo estão fora do <header> (dentro dele, o Safari lia o cabeçalho), a do menu por cima da vazia`, semPecas.slice(0, 5).join(' | '));
+  certo(peca.position === 'fixed' && peca.inset === '0 0 auto' && parseFloat(peca.height) > 10 && +peca['z-index'] > +topo['z-index'] && peca['pointer-events'] === 'none' && peca.display === 'none' && aberta.display === 'block',
+    '   só existem com o menu aberto, de lado a lado, por cima do cabeçalho, com mais de 10 px (menos do que isso o Safari não lê) e sem se deixarem tocar', JSON.stringify([peca, aberta]));
+  certo(doMenu['background-color'] !== undefined && doMenu['background-color'] === menu.background && doMenu['background-clip'] === 'text' && !Object.keys(vazia).some((k) => k.startsWith('background')),
+    '   a do menu tem a cor dele e não se vê; a vazia não tem cor nenhuma', JSON.stringify([doMenu, menu.background, vazia]));
+  certo(/^display [\d.]+s allow-discrete$/.test(vazia.transition || '') && seg(vazia.transition) > seg(regra(':root')['--t']) && doMenu.transition === undefined,
+    '   ao fechar, a do menu sai logo, e a vazia só depois de o menu se desfazer', JSON.stringify([vazia, regra(':root')['--t']]));
+  certo(menu['pointer-events'] === 'none' && menuAberto['pointer-events'] === 'auto', '   e, a desfazer-se, o menu já não conta para o Safari', JSON.stringify([menu, menuAberto]));
   const inicio = hoje.ler('index.html');
   certo(contar(inicio, /\(Chamada para a rede móvel nacional\)/g) === 6 && contar(inicio, /rede fixa/g) === 0, 'a página inicial tem a nota «rede móvel» nos 6 sítios onde há número ou botão que liga (cabeçalho, menu, rodapé ×2, «Venha ver ao vivo» e o «Ligar agora» dela) e nenhuma «rede fixa»');
   /* A nota do custo da chamada vai junto de CADA número, mesmo que os dois

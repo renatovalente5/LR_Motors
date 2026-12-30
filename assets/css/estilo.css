@@ -355,8 +355,23 @@ body.menu-aberto .hamburger span::after { top: 0; transform: rotate(-45deg); }
   position: fixed; inset: 0; z-index: 55; background: var(--carta);
   display: grid; grid-template-rows: var(--h-topo) 1fr auto;
   opacity: 0; visibility: hidden; transition: opacity var(--t), visibility var(--t);
+  pointer-events: none;
 }
-body.menu-aberto .menu { opacity: 1; visibility: visible; }
+body.menu-aberto .menu { opacity: 1; visibility: visible; pointer-events: auto; }
+/* A FAIXA DA HORA DO IPHONE (30 dez 2026). O Safari pinta-a com a cor do que
+   estiver preso ao cimo do ecrã. O cabeçalho não tem cor, e por isso vê-se a
+   página a passar por trás da hora. Com o menu aberto, ele tirava ao cabeçalho o
+   branco do menu e guardava-o enquanto o cabeçalho estivesse na página, ou seja,
+   para sempre: a hora ficava branca, até por cima do rodapé escuro.
+   Enquanto há menu, ficam por cima do cabeçalho duas peças que não se vêem nem se
+   deixam tocar. A do menu dá à hora a cor dele e sai mal ele se começa a fechar:
+   com ela fora da página, o Safari larga a cor. A vazia fica até ele acabar de se
+   desfazer, para o Safari não ir outra vez ao cabeçalho; e o menu, nessa altura,
+   já não se deixa tocar, porque senão era a ele que o Safari ia. */
+.topo__hora { display: none; position: fixed; inset: 0 0 auto; z-index: 61; height: 12px; pointer-events: none; }
+body.menu-aberto .topo__hora { display: block; }
+.topo__hora--menu { background-color: var(--carta); -webkit-background-clip: text; background-clip: text; }
+.topo__hora--vazia { transition: display .3s allow-discrete; }
 .menu__corpo {
   padding: 1rem var(--gutter) 2rem; overflow-y: auto;
   display: flex; flex-direction: column; gap: .25rem;

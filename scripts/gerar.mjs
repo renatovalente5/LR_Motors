@@ -799,8 +799,12 @@ function cabecalho(pag) {
      gaveta de dois terços do ecrã, aqui ocupa o ecrã todo. Tudo a pedido.
 
      O número aparece à vista, e por isso vem com o custo da chamada colado a
-     ele: onde há número tem de haver aviso (DL 59/2021). */
+     ele: onde há número tem de haver aviso (DL 59/2021).
+
+     As duas peças vazias antes do <header> dão a cor à faixa da hora do iPhone
+     (.topo__hora, no estilo.css). Têm de ficar fora dele. */
   return `<a class="saltar" href="#principal">Saltar para o conteúdo</a>
+<i class="topo__hora topo__hora--vazia" aria-hidden="true"></i><i class="topo__hora topo__hora--menu" aria-hidden="true"></i>
 <header class="topo" id="topo">
   <div class="topo__barra">
     <a class="marca" href="${u('')}" aria-label="LR Motors — página inicial">${logoNatal}</a>
