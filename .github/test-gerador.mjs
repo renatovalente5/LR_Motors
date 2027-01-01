@@ -518,9 +518,9 @@ try {
   }
 
   /* ================================================================== */
-  secao('o gorro de Natal no logótipo: na barra e no rodapé até ao Dia de Reis, e depois nada');
+  secao('o gorro de Natal no logótipo: na barra e no rodapé até ao fim do ano, e depois nada');
   {
-    const gorros = (h) => [...String(h).matchAll(/<image class="gorro-natal" data-promo-fim="2027-01-06" href="([^"]+)"[^>]*\/><\/svg>/g)].map((m) => m[1]);
+    const gorros = (h) => [...String(h).matchAll(/<image class="gorro-natal" data-promo-fim="2026-12-31" href="([^"]+)"[^>]*\/><\/svg>/g)].map((m) => m[1]);
     const logos = (h) => contar(h, /<svg [^>]*aria-label="LR Motors"/g);
     const g1 = gerar({ hoje: '2026-12-24T18:00:00Z' });
     const paginas1 = g1.paginas().map((p) => g1.ler(p)).filter((h) => h.includes('class="marca"'));
@@ -532,10 +532,10 @@ try {
     certo(/^\/assets\/img\/gorro-natal\.webp\?v=[0-9a-f]{8}$/.test(ref) && existsSync(join(g1.dir, '_site', ref.split('?')[0])),
       'a imagem do gorro vai para o site, com o sufixo de versão', ref);
     g1.apagar();
-    const g2 = gerar({ hoje: '2027-01-07T09:00:00Z' });
+    const g2 = gerar({ hoje: '2027-01-01T09:00:00Z' });
     const paginas2 = g2.paginas().map((p) => g2.ler(p)).filter((h) => h.includes('class="marca"'));
     certo(g2.status === 0 && paginas2.length > 5 && paginas2.every((h) => !h.includes('gorro-natal') && logos(h) === 2),
-      'a 7 de janeiro: sem gorro em página nenhuma, o logótipo como sempre', g2.err.slice(-300));
+      'a 1 de janeiro: sem gorro em página nenhuma, o logótipo como sempre', g2.err.slice(-300));
     g2.apagar();
   }
 

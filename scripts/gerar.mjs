@@ -608,9 +608,11 @@ const logoSVG = readFileSync(join(RAIZ, 'assets/img/logo.svg'), 'utf8')
    encolhe, para continuar sentado no carro. Fica fora da caixa do SVG (o CSS dá
    `overflow: visible`), por isso o logótipo não encolhe nem sai do sítio.
 
-   Até ao Dia de Reis. O gerador deixa de o pôr no dia 7, e o site.js tira-o
-   nesse dia mesmo sem nova publicação (data-promo-fim, como as promoções). */
-const GORRO_NATAL_ATE = '2027-01-06';
+   Até ao dia GORRO_NATAL_ATE, inclusive: no dia a seguir o gerador deixa de o
+   pôr, e o site.js tira-o mesmo sem nova publicação (data-promo-fim, como as
+   promoções). Era até ao Dia de Reis; saiu a 1 de janeiro de 2027, a pedido do
+   Renato («o Natal já passou»). No próximo Natal, é só mudar a data. */
+const GORRO_NATAL_ATE = '2026-12-31';
 const GORRO = { x: 66.29, y: 87.05, w: 117.76, h: 91.27 };
 const ABA = [143.82, 141.22];
 function logoComGorro(escala) {
